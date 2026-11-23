@@ -219,12 +219,6 @@ do
   -- or just use <C-\><C-n> to exit terminal mode
   vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
-  -- TIP: Disable arrow keys in normal mode
-  -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
-  -- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
-  -- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
-  -- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
-
   -- Keybinds to make split navigation easier.
   --  Use CTRL+<hjkl> to switch between windows
   --
@@ -396,7 +390,7 @@ do
   vim.cmd.colorscheme 'retrobox'
   -- set Normal group colors see :help hi
   --vim.cmd.hi('Normal guifg=#ebdbb2 guibg=#1c1c1c guisp=NONE gui=NONE ctermfg=187 ctermbg=234 cterm=NONE term=NONE')
-  vim.cmd.hi('Normal guifg=#ebdbb2 guibg=NONE guisp=NONE gui=NONE ctermfg=187 ctermbg=234 cterm=NONE term=NONE')
+  vim.cmd.hi 'Normal guifg=#ebdbb2 guibg=NONE guisp=NONE gui=NONE ctermfg=187 ctermbg=234 cterm=NONE term=NONE'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -752,7 +746,12 @@ do
   }
 
   -- Automatically install LSPs and related tools to stdpath for Neovim
-  require('mason').setup {}
+  require('mason').setup {
+    registries = {
+      "lua:custom.registry",
+      "github:mason-org/mason-registry", -- default mason registry
+    }
+  }
 
   -- Translates between nvim-lspconfig server names and mason.nvim package names (e.g. lua_ls <-> lua-language-server)
   require('mason-lspconfig').setup {
@@ -811,6 +810,7 @@ do
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      markdown = { "markdown-toc" }
     },
   }
 
@@ -913,7 +913,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', mermaid }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
@@ -990,11 +990,12 @@ do
   require 'custom.plugins.render_markdown'
   require 'custom.plugins.undotree'
   require 'custom.plugins.vimtex'
-
+  -- require 'custom.plugins.mermaider'
+  require 'custom.plugins.mermaid_nvim' -- !WARNING: uses custom registry
+  -- require 'custom.plugins.make_ls' !WARNING: remove with go
 end
 
 -- ============================================================
-
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
